@@ -20,3 +20,10 @@ Order: Azure, then GCP, then AWS. Local (kind) first.
 - Deployed via kustomize: deploy/base + deploy/overlays/kind. 12 pods, ~300 MiB. Order flow tested; loadgenerator 0% failures.
 - Lesson: kubectl context is shared by every terminal; check it before anything that changes state.
 - Next: Argo CD (GitOps), then Istio, Kyverno, HPA.
+
+## Argo CD on kind (Dec 2026)
+- Chart argo-cd 10.20.4 (app v3.6.4), dex + notifications off, server.insecure for port-forward. Chart downloaded with helm pull (IPv6 sysctl first).
+- Application boutique-kind: auto sync, prune, selfHeal, source deploy/overlays/kind on main.
+- kind overlay deletes frontend-external (LoadBalancer stays Progressing on kind).
+- Verified: GitOps loop (push, cluster follows). Drift/selfHeal and rollback tests: see below.
+- Gap: the Application itself was applied with kubectl (bootstrap); app-of-apps later.
