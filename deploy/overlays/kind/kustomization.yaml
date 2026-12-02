@@ -2,3 +2,11 @@ namespace: boutique
 resources:
   - namespace.yaml
   - ../../base
+patches:
+  # kind has no cloud load balancer; we reach the shop by port-forward
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: frontend-external
