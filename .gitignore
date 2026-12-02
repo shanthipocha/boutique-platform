@@ -1,0 +1,9 @@
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
+.terraform/
+*.env
+*.pem
+*.key
+kubeconfig*
