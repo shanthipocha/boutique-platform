@@ -3,7 +3,7 @@
 Order: Azure, then GCP, then AWS. Local (kind) first.
 
 ## Stages
-- [ ] 1. Plan, repo, ADR 001
+- [x] 1. Plan, repo, ADR 001
 - [ ] 2. kind + Argo CD
 - [ ] 3. Istio, Kyverno, HPA
 - [ ] 4. Azure Terraform
