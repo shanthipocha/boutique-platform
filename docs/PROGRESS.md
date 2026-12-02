@@ -27,3 +27,11 @@ Order: Azure, then GCP, then AWS. Local (kind) first.
 - kind overlay deletes frontend-external (LoadBalancer stays Progressing on kind).
 - Verified: GitOps loop (push, cluster follows). Drift test (deleted cartservice, Argo CD recreated it), GitOps scale (frontend 1 to 2 via git) and rollback (git revert) all verified.
 - Gap: the Application itself was applied with kubectl (bootstrap); app-of-apps later.
+
+## Stage 3 pre-checks: Istio (Dec 2026)
+- Pin istio/base, istio/istiod, istio/gateway all to 1.30.8. Images: registry.istio.io/release/pilot:1.30.8 and proxyv2:1.30.8 both pullable.
+- helm search repo takes ONE term (two names returned nothing).
+- Target flow: DNS -> cloud LB -> Istio ingress gateway -> Gateway/VirtualService -> k8s Services -> pods (app + sidecar).
+- Cloud-specific: LB, DNS, TLS certs, registry, managed Redis, secrets, identity. Portable: Helm, Istio, Argo CD, canary weights, monitoring.
+- Plan: install base -> istiod -> gateway via Argo CD (sync waves), inject sidecars in boutique, strict mTLS + prove a non-mesh pod is refused, canary weights, fault injection.
+- Optional later: Argo Rollouts for automated canary (read its Istio docs first).
