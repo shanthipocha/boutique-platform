@@ -25,5 +25,5 @@ Order: Azure, then GCP, then AWS. Local (kind) first.
 - Chart argo-cd 10.20.4 (app v3.6.4), dex + notifications off, server.insecure for port-forward. Chart downloaded with helm pull (IPv6 sysctl first).
 - Application boutique-kind: auto sync, prune, selfHeal, source deploy/overlays/kind on main.
 - kind overlay deletes frontend-external (LoadBalancer stays Progressing on kind).
-- Verified: GitOps loop (push, cluster follows). Drift/selfHeal and rollback tests: see below.
+- Verified: GitOps loop (push, cluster follows). Drift test (deleted cartservice, Argo CD recreated it), GitOps scale (frontend 1 to 2 via git) and rollback (git revert) all verified.
 - Gap: the Application itself was applied with kubectl (bootstrap); app-of-apps later.
