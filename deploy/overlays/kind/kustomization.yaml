@@ -1,0 +1,4 @@
+namespace: boutique
+resources:
+  - namespace.yaml
+  - ../../base
