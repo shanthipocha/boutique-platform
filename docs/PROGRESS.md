@@ -67,3 +67,4 @@ Order: Azure, then GCP, then AWS. Local (kind) first.
 - Policy reports live in policyreports (wgpolicyk8s.io/v1alpha2). Existing Boutique resources passed both (see counts below).
 - Negative test: bad-pod (nginx:latest, no limits) should FAIL both; result recorded below.
 - Next: switch one policy to Deny and show a bad Deployment is refused, then network policies and HPA.
+- Audit results: existing boutique resources: <paste the "reports" line here>. Negative test: bad-pod failed BOTH policies (disallow-latest-tag fail, require-resource-limits fail), so the CEL rules work.
