@@ -35,3 +35,12 @@ Order: Azure, then GCP, then AWS. Local (kind) first.
 - Cloud-specific: LB, DNS, TLS certs, registry, managed Redis, secrets, identity. Portable: Helm, Istio, Argo CD, canary weights, monitoring.
 - Plan: install base -> istiod -> gateway via Argo CD (sync waves), inject sidecars in boutique, strict mTLS + prove a non-mesh pod is refused, canary weights, fault injection.
 - Optional later: Argo Rollouts for automated canary (read its Istio docs first).
+
+## Stage 3 so far: Istio on kind (Dec 2026)
+- Istio 1.30.8 (base, istiod, gateway) installed via Argo CD app-of-apps with sync waves. istiod ~42Mi, gateway ~27Mi.
+- istiod OutOfSync fixed: ignoreDifferences on the validating webhook (failurePolicy, caBundle are injected at runtime).
+- Sidecar injection via namespace label in git (istio-injection=enabled); pods need a restart to get sidecars; all 12 pods 2/2.
+- Strict mTLS: PeerAuthentication in deploy/base. Test: outsider pod in a no-mesh namespace got HTTP 200 before, HTTP 000 (curl exit 56) after. Loadgenerator inside the mesh: 0 failures over 901 requests.
+- Latency: median ~15ms before mesh, ~39ms after (sidecar hops + laptop load). Early average inflated by warm-up.
+- Lessons: kubectl run --rm can lose output (use a long-lived pod + exec); Argo CD ignoreDifferences for webhooks; label namespaces in git or selfHeal reverts them.
+- Next: ingress Gateway + VirtualService, canary weights, fault injection, then Kyverno, network policies, HPA.
