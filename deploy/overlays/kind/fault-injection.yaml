@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: productcatalogservice-fault
+spec:
+  hosts:
+    - productcatalogservice
+  http:
+    - fault:
+        delay:
+          percentage:
+            value: 50
+          fixedDelay: 2s
+      route:
+        - destination:
+            host: productcatalogservice

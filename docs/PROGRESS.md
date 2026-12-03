@@ -50,3 +50,10 @@ Order: Azure, then GCP, then AWS. Local (kind) first.
 - deploy/base/gateway.yaml: Gateway (port 80, hosts *) + VirtualService / -> frontend. Same on every cloud; only the front door differs.
 - Verified: curl via gateway port-forward (8082) = HTTP 200, checkout works. Gateway in boutique ns selects pods in istio-ingress fine.
 - Next: canary (frontend v1/v2 with DestinationRule subsets and 90/10 weights), fault injection, Kyverno, network policies, HPA.
+
+## Canary on kind (Dec 2026)
+- frontend-v2 (copy of frontend, version=v2) + original patched to version=v1; DestinationRule subsets v1/v2; VirtualService weights.
+- 100 requests at 90/10: 87 v1, 13 v2. At 50/50: 54/46. After git revert back to 90/10: 85/15 (pod name in the page footer identifies the version).
+- Weights changed and rolled back through git (Argo CD delivers). Original pod restarts when the version label is added.
+- Gap: weights are shifted by hand. Automated analysis (Argo Rollouts/Flagger) needs metrics first.
+- Fault injection baseline: product page avg 35 ms, max 50 ms (20 requests).
