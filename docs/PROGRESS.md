@@ -59,3 +59,11 @@ Order: Azure, then GCP, then AWS. Local (kind) first.
 - Adding a 1s timeout on the same route did NOT help (avg 6.3 s, max 12 s, all HTTP 200): injected delay seems to happen before the timeout timer. To test timeouts, slow the backend itself.
 - Lessons: git add -A can sweep in unrelated files; check git status first and run git log before git revert HEAD. A kustomize file not listed in resources is ignored.
 - Gap: weights are shifted by hand. Automated analysis (Argo Rollouts/Flagger) needs metrics first.
+
+## Kyverno on kind (Dec 2026)
+- Kyverno chart 3.10.0 (app v1.20.0) via Argo CD, wave 3, ServerSideApply, 1 replica per controller. ~117 MiB total.
+- Kyverno v1.20 REJECTS legacy kyverno.io/v1 ClusterPolicy (create/update denied). Use policies.kyverno.io/v1 ValidatingPolicy (CEL).
+- Policies in platform/kyverno/policies.yaml (Audit): disallow-latest-tag, require-resource-limits, scoped to boutique via namespaceSelector. Delivered by kyverno-policies app (wave 4).
+- Policy reports live in policyreports (wgpolicyk8s.io/v1alpha2). Existing Boutique resources passed both (see counts below).
+- Negative test: bad-pod (nginx:latest, no limits) should FAIL both; result recorded below.
+- Next: switch one policy to Deny and show a bad Deployment is refused, then network policies and HPA.
