@@ -2,3 +2,13 @@ resources:
   - kubernetes-manifests.yaml
   - peer-authentication.yaml
   - gateway.yaml
+  - destination-rule.yaml
+  - frontend-v2.yaml
+patches:
+  - target:
+      kind: Deployment
+      name: "^frontend$"
+    patch: |-
+      - op: add
+        path: /spec/template/metadata/labels/version
+        value: v1
