@@ -44,3 +44,9 @@ Order: Azure, then GCP, then AWS. Local (kind) first.
 - Latency: median ~15ms before mesh, ~39ms after (sidecar hops + laptop load). Early average inflated by warm-up.
 - Lessons: kubectl run --rm can lose output (use a long-lived pod + exec); Argo CD ignoreDifferences for webhooks; label namespaces in git or selfHeal reverts them.
 - Next: ingress Gateway + VirtualService, canary weights, fault injection, then Kyverno, network policies, HPA.
+
+## Istio ingress on kind (Dec 2026)
+- Gateway selector is `istio: gateway` (checked on the real gateway pod labels; Google's istio-manifests.yaml likely uses a different one).
+- deploy/base/gateway.yaml: Gateway (port 80, hosts *) + VirtualService / -> frontend. Same on every cloud; only the front door differs.
+- Verified: curl via gateway port-forward (8082) = HTTP 200, checkout works. Gateway in boutique ns selects pods in istio-ingress fine.
+- Next: canary (frontend v1/v2 with DestinationRule subsets and 90/10 weights), fault injection, Kyverno, network policies, HPA.
