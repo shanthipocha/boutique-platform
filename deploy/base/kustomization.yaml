@@ -1,3 +1,4 @@
 resources:
   - kubernetes-manifests.yaml
   - peer-authentication.yaml
+  - gateway.yaml
