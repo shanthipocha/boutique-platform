@@ -2,7 +2,6 @@ namespace: boutique
 resources:
   - namespace.yaml
   - ../../base
-  - fault-injection.yaml
 patches:
   # kind has no cloud load balancer; we reach the shop by port-forward
   - patch: |-
